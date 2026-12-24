@@ -91,7 +91,7 @@ function App() {
             <div className="hero-footnote"><span className="line" /> PHILIPPINES · OPEN TO REMOTE OPPORTUNITIES</div>
           </div>
           <div className="hero-visual" aria-label="Portrait of Ace Aboga">
-            <div className="portrait-frame"><img src="https://raw.githubusercontent.com/the12hourshift/ace-aboga-portfolio/refine-brighter-editorial-portfolio/Gemini_Generated_Image.jpeg" alt="Ace Aboga in a professional suit" /></div>
+            <div className="portrait-frame"><img src="/Gemini_Generated_Image.jpeg" alt="Ace Aboga in a professional suit" /></div>
           </div>
           <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ChevronDown size={15} /></a>
         </section>
