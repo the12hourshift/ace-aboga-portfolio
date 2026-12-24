@@ -99,3 +99,55 @@ body{background:#f4f2ee;color:#24272d}
  .nav a{color:#343a42;border-color:rgba(36,39,45,.1)}
  .nav .nav-cta{color:#24272d}
 }
+
+
+/* FULL-BLEED EDITORIAL HERO — inspired by Adam Makar's immersive opening */
+.hero.section-wrap{
+  width:100%;max-width:none;min-height:calc(100svh - 88px);
+  padding:clamp(56px,8vh,100px) clamp(28px,8vw,120px) 88px;
+  margin:0;display:flex;align-items:center;position:relative;isolation:isolate;
+  overflow:hidden;background:#17191d;
+}
+.hero .hero-visual{
+  position:absolute;inset:0;z-index:-1;width:100%;height:100%;
+  display:block;transform:none;margin:0;
+}
+.hero .hero-visual:after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(90deg,rgba(12,14,17,.94) 0%,rgba(12,14,17,.82) 38%,rgba(12,14,17,.42) 68%,rgba(12,14,17,.22) 100%),
+  linear-gradient(0deg,rgba(12,14,17,.62),transparent 42%);
+}
+.hero .portrait-frame{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;
+  border:0;box-shadow:none;background:#17191d;
+}
+.hero .portrait-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:center 30%;
+  filter:saturate(.82);display:block;
+}
+.hero .portrait-label{display:none}
+.hero .visual-orbit,.hero .float-card,.hero .visual-caption{display:none}
+.hero-copy{position:relative;z-index:3;width:min(700px,68%);padding:0;color:#f7f5f1}
+.hero .availability{color:#f1eee9;border-color:rgba(255,255,255,.32);background:rgba(15,17,20,.28)}
+.hero .hero-kicker{color:#ffad72}
+.hero h1{color:#fff;font-size:clamp(48px,6.4vw,88px);line-height:1.02;max-width:780px;text-wrap:balance}
+.hero h1 em{color:#ff9a50}
+.hero .hero-lede{color:rgba(255,255,255,.84);font-size:clamp(16px,1.4vw,19px);max-width:600px}
+.hero .hero-footnote{color:rgba(255,255,255,.72)}
+.hero .text-link{color:#fff}
+.hero .scroll-cue{left:clamp(28px,8vw,120px);bottom:30px;color:rgba(255,255,255,.7);z-index:4}
+.topbar{z-index:6}
+@media(max-width:900px){
+ .hero.section-wrap{min-height:calc(100svh - 88px);padding-inline:6vw}
+ .hero-copy{width:min(680px,82%)}
+}
+@media(max-width:680px){
+ .hero.section-wrap{width:100%;min-height:calc(100svh - 72px);padding:56px 22px 90px}
+ .hero .hero-visual{height:100%;margin:0;transform:none}
+ .hero .portrait-frame{width:100%;height:100%}
+ .hero .portrait-frame img{object-position:62% center}
+ .hero-copy{width:100%}
+ .hero h1{font-size:clamp(44px,12vw,64px)}
+ .hero .hero-lede{font-size:15px}
+ .hero .scroll-cue{left:22px;bottom:25px}
+}
