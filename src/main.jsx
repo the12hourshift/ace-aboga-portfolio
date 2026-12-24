@@ -11,8 +11,8 @@ import './styles.css';
 const PROFILE = {
   name: 'Ace Aboga',
   title: 'Project & Operations Leader',
-  email: 'YOUR_EMAIL@example.com', // Replace with your preferred professional email.
-  linkedin: 'https://www.linkedin.com/in/YOUR-LINKEDIN/', // Replace with your LinkedIn URL.
+  email: 'zcorched001@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/lord-ace-aboga-3a9479147/',
   location: 'Philippines · Open to remote opportunities',
 };
 
@@ -119,7 +119,7 @@ function App() {
 
         <section className="section-wrap case-section" id="work"><SectionHeading eyebrow="07 / SELECTED WORK & METHODS" title={<>How I think through<br/><em>operational challenges.</em></>} text="These examples describe the environments and methods I've worked with. Client details are kept confidential, and no unsupported performance figures are presented."/><div className="case-grid">{cases.map((item,i)=><button className="case-card" key={item.title} onClick={()=>setActiveCase(item)}><div className="case-meta"><span>{item.tag}</span><span>0{i+1}</span></div><h3>{item.title}</h3><p>{item.summary}</p><span className="case-open">VIEW APPROACH <ArrowUpRight size={16}/></span></button>)}</div></section>
 
-        <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div><span className="eyebrow">08 / LET'S CONNECT</span><h2>Looking for someone to help your operation <em>run better?</em></h2><p>I'm open to conversations about Senior Project Manager, Operations Manager, Head of Delivery, and related leadership opportunities.</p><div className="contact-actions"><a className="button button-primary" href={`mailto:${PROFILE.email}?subject=${encodeURIComponent('Professional opportunity')}`}> <Mail size={17}/> Email me <ArrowUpRight size={16}/></a><a className="button button-outline" href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={15}/></a></div><p className="contact-note">Before publishing, replace the sample email and LinkedIn URL in <code>src/main.jsx</code>.</p></div><div className="contact-aside"><div className="contact-monogram">AA</div><span>ACE ABOGA</span><small>PROJECT & OPERATIONS LEADER</small><div className="contact-divider"/><span className="contact-location">PHILIPPINES · REMOTE</span></div></div></section>
+        <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div><span className="eyebrow">08 / LET'S CONNECT</span><h2>Looking for someone to help your operation <em>run better?</em></h2><p>I'm open to conversations about Senior Project Manager, Operations Manager, Head of Delivery, and related leadership opportunities.</p><div className="contact-actions"><a className="button button-primary" href={`mailto:${PROFILE.email}?subject=${encodeURIComponent('Professional opportunity')}`}> <Mail size={17}/> Email me <ArrowUpRight size={16}/></a><a className="button button-outline" href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={15}/></a></div></div><div className="contact-aside"><div className="contact-monogram">AA</div><span>ACE ABOGA</span><small>PROJECT & OPERATIONS LEADER</small><div className="contact-divider"/><span className="contact-location">PHILIPPINES · REMOTE</span></div></div></section>
       </main>
 
       <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">AA</span><span>ACE ABOGA<span className="brand-sub">PROJECT & OPERATIONS</span></span></a><span>© {new Date().getFullYear()} Ace Aboga. All rights reserved.</span><a href="#home" className="back-top">BACK TO TOP ↑</a></footer>
