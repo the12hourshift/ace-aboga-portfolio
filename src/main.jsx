@@ -22,7 +22,7 @@ const capabilities = [
   { icon: ClipboardCheck, title: 'Project governance', text: 'Maintain visibility into priorities, deliverables, approvals, dependencies, and delivery risks.' },
   { icon: Workflow, title: 'Workflow improvement', text: 'Turn recurring friction into clearer processes, handoffs, and operating rhythms.' },
   { icon: ShieldCheck, title: 'Client experience', text: 'Manage expectations, surface concerns early, and keep communication moving across stakeholders.' },
-  { icon: Sparkles, title: 'Technology & AI', text: 'Use project platforms, AI tools, and automation concepts to improve operational visibility and efficiency.' },
+  { icon: Sparkles, title: 'AI-enabled operations', text: 'Apply LLM platforms such as ChatGPT, Claude, and Google Gemini to research, documentation, content development, and practical workflow improvement.' },
 ];
 
 const operatingPrinciples = [
@@ -36,7 +36,7 @@ const focusAreas = [
   'Project and operations management', 'Project manager leadership', 'Multi-client service delivery',
   'Client and stakeholder management', 'Team performance and accountability', 'Business ownership and operational responsibility', 'Workflow design and process improvement',
   'Deliverable tracking and quality control', 'Creative and digital agency operations',
-  'Funnel and technical project coordination', 'AI-assisted workflows and automation exploration',
+  'Funnel and technical project coordination', 'AI-enabled operations and workflow optimization', 'LLM platform proficiency: ChatGPT, Claude, and Google Gemini',
 ];
 
 function SectionHeading({ eyebrow, title, text }) {
@@ -115,7 +115,7 @@ function App() {
 
         <section className="section-wrap focus-section"><div className="focus-head"><SectionHeading eyebrow="05 / AREAS OF FOCUS" title={<>Where I can make<br/><em>an impact.</em></>}/><p>Leadership, delivery, and operational improvement — grounded in hands-on experience.</p></div><div className="focus-tags">{focusAreas.map((item)=><span key={item}>{item}</span>)}</div></section>
 
-        <section className="tools-section"><div className="section-wrap tools-layout"><div><SectionHeading eyebrow="06 / TOOLS & SYSTEMS" title={<>Technology should<br/><em>serve the process.</em></>} text="I use tools to create visibility, coordinate work, and support better operating habits — not as a substitute for sound management."/></div><div className="tool-cloud"><span className="tool-primary">Asana</span><span className="tool-primary">ClickUp</span><span>Lovable</span><span>AI tools</span><span>Workflow automation</span><span>Digital production workflows</span><span>Cross-functional collaboration</span></div></div></section>
+        <section className="tools-section"><div className="section-wrap tools-layout"><div><SectionHeading eyebrow="06 / TOOLS & SYSTEMS" title={<>Technology should<br/><em>serve the process.</em></>} text="I use tools to create visibility, coordinate work, and support better operating habits — not as a substitute for sound management."/></div><div className="tool-cloud"><span className="tool-primary">Asana</span><span className="tool-primary">ClickUp</span><span>Lovable</span><span>ChatGPT</span><span>Claude</span><span>Google Gemini</span><span>Workflow automation</span><span>Digital production workflows</span><span>Cross-functional collaboration</span></div></div></section>
 
         <section className="section-wrap case-section" id="work"><SectionHeading eyebrow="07 / SELECTED WORK & METHODS" title={<>How I think through<br/><em>operational challenges.</em></>} text="These examples describe the environments and methods I've worked with. Client details are kept confidential, and no unsupported performance figures are presented."/><div className="case-grid">{cases.map((item,i)=><button className="case-card" key={item.title} onClick={()=>setActiveCase(item)}><div className="case-meta"><span>{item.tag}</span><span>0{i+1}</span></div><h3>{item.title}</h3><p>{item.summary}</p><span className="case-open">VIEW APPROACH <ArrowUpRight size={16}/></span></button>)}</div></section>
 
