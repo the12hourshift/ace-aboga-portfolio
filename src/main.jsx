@@ -50,10 +50,10 @@ function App() {
   const cases = [
     {
       tag: 'OPERATIONS LEADERSHIP', title: 'Leading project delivery across a multi-client environment',
-      summary: 'Managing a team of 9 Project Managers in an operation supporting 100+ business clients, whose own customers also rely on their service delivery.',
+      summary: 'Managing a team of 6 Project Managers overseeing 100+ virtual assistants, whose own customers also rely on their service delivery.',
       challenge: 'A multi-client environment creates several layers of expectations: internal teams, business clients, and the end customers those businesses serve.',
       approach: ['Coordinate project managers around priorities, ownership, and delivery expectations.', 'Maintain operational visibility across active work, client communication, and dependencies.', 'Focus on early risk identification and clear escalation paths.'],
-      outcome: 'Leadership scope: 9 Project Managers and operations supporting 100+ business clients. No unverified performance or revenue claims are made here.'
+      outcome: 'Leadership scope: 6 Project Managers and oversight of 100+ virtual assistants. No unverified performance or revenue claims are made here.'
     },
     {
       tag: 'PROJECT GOVERNANCE', title: 'Building a habit of proactive delivery control',
@@ -90,11 +90,11 @@ function App() {
             <div className="hero-actions"><a className="button button-primary" href="#experience">Explore my experience <ArrowUpRight size={17} /></a><a className="text-link" href="#contact">Get in touch <ArrowDownRight size={16} /></a></div>
             <div className="hero-footnote"><span className="line" /> {PROFILE.location}</div>
           </div>
-          <div className="hero-visual" aria-label="Professional profile monogram and leadership metrics">
+          <div className="hero-visual" aria-label="Professional portrait and leadership metrics">
             <div className="visual-orbit orbit-a" /><div className="visual-orbit orbit-b" />
-            <div className="monogram-card"><div className="monogram-top"><span>AA</span><span className="monogram-dot" /></div><div className="monogram-bottom"><span>ACE ABOGA</span><small>PROJECT & OPERATIONS LEADER</small></div></div>
-            <div className="float-card float-card-top"><span className="float-icon"><Users size={17} /></span><div><strong>9 Project Managers</strong><small>Leadership scope</small></div></div>
-            <div className="float-card float-card-bottom"><span className="float-icon"><Network size={17} /></span><div><strong>100+ business clients</strong><small>Multi-layered delivery</small></div></div>
+            <div className="portrait-frame"><img src="/images/ace-aboga-headshot.webp" alt="Ace Aboga, Project and Operations Manager" /><div className="portrait-label"><strong>ACE ABOGA</strong><small>PROJECT & OPERATIONS LEADER</small></div></div>
+            <div className="float-card float-card-top"><span className="float-icon"><Users size={17} /></span><div><strong>6 Project Managers</strong><small>Leadership scope</small></div></div>
+            <div className="float-card float-card-bottom"><span className="float-icon"><Network size={17} /></span><div><strong>100+ virtual assistants</strong><small>Multi-layered delivery</small></div></div>
             <div className="visual-caption">PEOPLE · PROCESS · PERFORMANCE</div>
           </div>
           <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ChevronDown size={15} /></a>
