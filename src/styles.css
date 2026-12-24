@@ -223,3 +223,63 @@ body{background:#f4f2ee;color:#24272d}
  .hero .hero-actions{gap:14px}
  .hero .button{padding:12px 13px;font-size:10px}
 }
+
+
+/* FINAL HERO COMPOSITION FIX — preserve the full portrait and blend it into the canvas */
+.hero.section-wrap{
+  min-height:100svh;
+  background:
+    radial-gradient(ellipse at 27% 58%,rgba(194,91,39,.24) 0%,rgba(194,91,39,.08) 30%,transparent 58%),
+    linear-gradient(110deg,#242629 0%,#1b1d20 52%,#111315 100%);
+  overflow:hidden;
+}
+.hero.section-wrap:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(17,19,21,.12) 0%,transparent 46%,rgba(8,9,10,.18) 100%),
+    radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(0,0,0,.34) 100%);
+}
+.hero .hero-copy{
+  width:52%;max-width:650px;position:relative;z-index:3;
+  padding-top:10px;
+}
+.hero .hero-visual{
+  position:absolute;inset:0 0 0 39%;width:61%;height:100%;
+  margin:0;z-index:1;display:block;overflow:hidden;
+  opacity:1;pointer-events:none;
+}
+.hero .portrait-frame{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;
+  overflow:hidden;border:0;box-shadow:none;background:transparent;
+}
+.hero .portrait-frame img{
+  display:block;width:100%;height:100%;
+  object-fit:contain;object-position:right bottom;
+  padding:78px clamp(18px,4vw,64px) 0 0;
+  filter:grayscale(1) contrast(1.05) brightness(.91);
+}
+.hero .portrait-frame:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,#202225 0%,rgba(32,34,37,.92) 8%,rgba(32,34,37,.58) 23%,rgba(32,34,37,.12) 48%,transparent 68%),
+    linear-gradient(0deg,rgba(15,17,19,.72) 0%,rgba(15,17,19,.08) 23%,transparent 43%),
+    linear-gradient(180deg,rgba(25,27,30,.48) 0%,transparent 20%);
+}
+.hero .scroll-cue{z-index:5}
+@media(max-width:900px){
+  .hero .hero-copy{width:58%;max-width:560px}
+  .hero .hero-visual{left:36%;width:64%}
+  .hero .portrait-frame img{padding-right:10px;object-position:right bottom}
+}
+@media(max-width:680px){
+  .hero.section-wrap{min-height:100svh;padding:112px 24px 82px}
+  .hero .hero-copy{width:100%;max-width:100%;z-index:3}
+  .hero .hero-visual{inset:auto 0 0 8%;width:92%;height:58%;opacity:.72}
+  .hero .portrait-frame img{padding:0 0 0 0;object-position:right bottom}
+  .hero .portrait-frame:after{
+    background:
+      linear-gradient(90deg,#202225 0%,rgba(32,34,37,.66) 22%,rgba(32,34,37,.12) 70%,transparent 100%),
+      linear-gradient(0deg,rgba(15,17,19,.7),transparent 40%);
+  }
+  .hero .hero-footnote{max-width:85%}
+}
