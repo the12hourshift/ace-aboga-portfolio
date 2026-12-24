@@ -83,19 +83,15 @@ function App() {
       <main>
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
-            <div className="availability"><span className="status-dot" /> OPEN TO REMOTE LEADERSHIP OPPORTUNITIES</div>
-            <p className="hero-kicker">PROJECT MANAGEMENT <span>×</span> OPERATIONS <span>×</span> DELIVERY</p>
-            <h1>Turning complex work into <em>clear, accountable</em> delivery.</h1>
-            <p className="hero-lede">I'm Ace Aboga — a Project & Operations Leader focused on building accountable teams, strengthening workflows, and keeping multi-client operations moving.</p>
+            <p className="hero-kicker"><span className="hero-kicker-dot" /> LET'S BUILD</p>
+            <h1><span>Something</span><em>together.</em></h1>
+            <p className="hero-lede">Ace Aboga <span className="hero-lede-divider">·</span> Project &amp; Operations Leader</p>
+            <p className="hero-intro">I bring people, processes, and delivery together to help teams do their best work.</p>
             <div className="hero-actions"><a className="button button-primary" href="#experience">Explore my experience <ArrowUpRight size={17} /></a><a className="text-link" href="#contact">Get in touch <ArrowDownRight size={16} /></a></div>
-            <div className="hero-footnote"><span className="line" /> {PROFILE.location}</div>
+            <div className="hero-footnote"><span className="line" /> PHILIPPINES · OPEN TO REMOTE OPPORTUNITIES</div>
           </div>
-          <div className="hero-visual" aria-label="Professional portrait and leadership metrics">
-            <div className="visual-orbit orbit-a" /><div className="visual-orbit orbit-b" />
-            <div className="portrait-frame"><img src="/images/ace-aboga-headshot.webp" alt="Ace Aboga, Project and Operations Manager" /><div className="portrait-label"><strong>ACE ABOGA</strong><small>PROJECT & OPERATIONS LEADER</small></div></div>
-            <div className="float-card float-card-top"><span className="float-icon"><Users size={17} /></span><div><strong>6 Project Managers</strong><small>Leadership scope</small></div></div>
-            <div className="float-card float-card-bottom"><span className="float-icon"><Network size={17} /></span><div><strong>100+ virtual assistants</strong><small>Multi-layered delivery</small></div></div>
-            <div className="visual-caption">PEOPLE · PROCESS · PERFORMANCE</div>
+          <div className="hero-visual" aria-label="Portrait of Ace Aboga">
+            <div className="portrait-frame"><img src="/images/ace-aboga-headshot.webp" alt="Ace Aboga in a professional suit" /></div>
           </div>
           <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ChevronDown size={15} /></a>
         </section>
