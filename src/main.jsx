@@ -83,10 +83,10 @@ function App() {
       <main>
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
-            <p className="hero-kicker"><span className="hero-kicker-dot" /> LET'S BUILD</p>
-            <h1><span>Something</span><em>together.</em></h1>
+            <p className="hero-kicker"><span className="hero-kicker-dot" /> PROJECT &amp; OPERATIONS LEADERSHIP</p>
+            <h1><span>LET'S BUILD</span><em>Something together.</em></h1>
             <p className="hero-lede">Ace Aboga <span className="hero-lede-divider">·</span> Project &amp; Operations Leader</p>
-            <p className="hero-intro">I bring people, processes, and delivery together to help teams do their best work.</p>
+            <p className="hero-intro">Turning complex work into clear, accountable delivery.</p>
             <div className="hero-actions"><a className="button button-primary" href="#experience">Explore my experience <ArrowUpRight size={17} /></a><a className="text-link" href="#contact">Get in touch <ArrowDownRight size={16} /></a></div>
             <div className="hero-footnote"><span className="line" /> PHILIPPINES · OPEN TO REMOTE OPPORTUNITIES</div>
           </div>
