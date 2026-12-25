@@ -45,6 +45,17 @@ function SectionHeading({ eyebrow, title, text }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCase, setActiveCase] = useState(null);
+
+  const handleContactSubmit = (event) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get('name') || '').trim();
+    const email = String(form.get('email') || '').trim();
+    const message = String(form.get('message') || '').trim();
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+  };
   const navItems = [['About', '#about'], ['Experience', '#experience'], ['Capabilities', '#capabilities'], ['Approach', '#approach'], ['Contact', '#contact']];
 
   const cases = [
@@ -122,7 +133,7 @@ function App() {
 
         <section className="section-wrap case-section" id="work"><SectionHeading eyebrow="07 / SELECTED WORK & METHODS" title={<>How I think through<br/><em>operational challenges.</em></>} text="These examples describe the environments and methods I've worked with. Client details are kept confidential, and no unsupported performance figures are presented."/><div className="case-grid">{cases.map((item,i)=><button className="case-card" key={item.title} onClick={()=>setActiveCase(item)}><div className="case-meta"><span>{item.tag}</span><span>0{i+1}</span></div><h3>{item.title}</h3><p>{item.summary}</p><span className="case-open">VIEW APPROACH <ArrowUpRight size={16}/></span></button>)}</div></section>
 
-        <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div><span className="eyebrow">08 / LET'S CONNECT</span><h2>Looking for someone to help your operation <em>run better?</em></h2><p>I'm open to conversations about Senior Project Manager, Operations Manager, Head of Delivery, and related leadership opportunities.</p><div className="contact-actions"><a className="button button-primary" href={`mailto:${PROFILE.email}?subject=${encodeURIComponent('Professional opportunity')}`}> <Mail size={17}/> Email me <ArrowUpRight size={16}/></a><a className="button button-outline" href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={15}/></a></div></div><div className="contact-aside contact-photo-card"><img className="contact-photo" src="https://raw.githubusercontent.com/the12hourshift/ace-aboga-portfolio/main/side%20view.jpeg" alt="Ace Aboga — professional side-view portrait" loading="lazy"/><span>ACE ABOGA</span><small>PROJECT & OPERATIONS LEADER</small><div className="contact-divider"/><span className="contact-location">PHILIPPINES · REMOTE</span></div></div></section>
+        <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div className="contact-aside contact-photo-card"><img className="contact-photo" src="https://raw.githubusercontent.com/the12hourshift/ace-aboga-portfolio/main/side%20view.jpeg" alt="Ace Aboga — professional side-view portrait" loading="lazy"/><span>ACE ABOGA</span><small>PROJECT & OPERATIONS LEADER</small><div className="contact-divider"/><span className="contact-location">PHILIPPINES · REMOTE</span></div><div className="contact-form-panel"><span className="eyebrow">08 / LET'S CONNECT</span><h2>Looking for someone to help your operation <em>run better?</em></h2><p>I'm open to conversations about Senior Project Manager, Operations Manager, Head of Delivery, and related leadership opportunities.</p><form className="contact-form" onSubmit={handleContactSubmit}><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" type="text" placeholder="Your name" autoComplete="name" required/><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required/><label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" rows="5" placeholder="Tell me a little about what you'd like to discuss..." required/><button className="button button-primary" type="submit"><Mail size={17}/> Send message <ArrowUpRight size={16}/></button></form><a className="contact-linkedin" href={PROFILE.linkedin} target="_blank" rel="noreferrer">Or connect on LinkedIn <ExternalLink size={14}/></a></div></div></section>
       </main>
 
       <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">AA</span><span>ACE ABOGA<span className="brand-sub">PROJECT & OPERATIONS</span></span></a><span>© {new Date().getFullYear()} Ace Aboga. All rights reserved.</span><a href="#home" className="back-top">BACK TO TOP ↑</a></footer>
