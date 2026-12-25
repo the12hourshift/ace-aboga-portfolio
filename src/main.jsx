@@ -46,16 +46,44 @@ function SectionHeading({ eyebrow, title, text }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCase, setActiveCase] = useState(null);
+  const [contactStatus, setContactStatus] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleContactSubmit = (event) => {
+  const handleContactSubmit = async (event) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const name = String(form.get('name') || '').trim();
-    const email = String(form.get('email') || '').trim();
-    const message = String(form.get('message') || '').trim();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    if (isSubmitting) return;
+
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+    if (!accessKey) {
+      setContactStatus('The contact form is not configured yet. Please email zcorched001@gmail.com directly.');
+      return;
+    }
+
+    form.append('access_key', accessKey);
+    form.append('subject', `Portfolio inquiry from ${String(form.get('name') || '').trim()}`);
+    form.append('from_name', 'Ace Aboga Portfolio');
+
+    setIsSubmitting(true);
+    setContactStatus('');
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: form,
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Unable to send your message right now.');
+      }
+      formElement.reset();
+      setContactStatus('Thanks for reaching out. Your message has been sent successfully.');
+    } catch (error) {
+      setContactStatus(error.message || 'Something went wrong. Please email zcorched001@gmail.com directly.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   const navItems = [['About', '#about'], ['Experience', '#experience'], ['Capabilities', '#capabilities'], ['Approach', '#approach'], ['Contact', '#contact']];
 
@@ -130,7 +158,7 @@ function App() {
 
         <section className="section-wrap case-section" id="work"><SectionHeading eyebrow="07 / SELECTED WORK & METHODS" title={<>How I think through<br/><em>operational challenges.</em></>} text="These examples describe the environments and methods I've worked with. Client details are kept confidential, and no unsupported performance figures are presented."/><div className="case-grid">{cases.map((item,i)=><button className="case-card" key={item.title} onClick={()=>setActiveCase(item)}><div className="case-meta"><span>{item.tag}</span><span>0{i+1}</span></div><h3>{item.title}</h3><p>{item.summary}</p><span className="case-open">VIEW APPROACH <ArrowUpRight size={16}/></span></button>)}</div></section>
 
-        <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div className="contact-aside contact-photo-card"><img className="contact-photo" src="https://raw.githubusercontent.com/the12hourshift/ace-aboga-portfolio/main/side%20view.jpeg" alt="Ace Aboga — professional side-view portrait" loading="lazy"/><span>ACE ABOGA</span><small>PROJECT & OPERATIONS LEADER</small><div className="contact-divider"/><span className="contact-location">PHILIPPINES · REMOTE</span><div className="contact-socials" aria-label="Social media links"><a href="https://www.facebook.com/abogaace/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={18}/></a><a href="https://www.instagram.com/the12hourshift/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18}/></a><a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18}/></a></div></div><div className="contact-form-panel"><span className="eyebrow">08 / LET'S CONNECT</span><h2>Looking for someone to help your operation <em>run better?</em></h2><p>I'm open to conversations about Senior Project Manager, Operations Manager, Head of Delivery, and related leadership opportunities.</p><form className="contact-form" onSubmit={handleContactSubmit}><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" type="text" placeholder="Your name" autoComplete="name" required/><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required/><label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" rows="5" placeholder="Tell me a little about what you'd like to discuss..." required/><button className="button button-primary" type="submit"><Mail size={17}/> Send message <ArrowUpRight size={16}/></button></form><a className="contact-linkedin" href={PROFILE.linkedin} target="_blank" rel="noreferrer">Or connect on LinkedIn <ExternalLink size={14}/></a></div></div></section>
+        <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div className="contact-aside contact-photo-card"><img className="contact-photo" src="https://raw.githubusercontent.com/the12hourshift/ace-aboga-portfolio/main/side%20view.jpeg" alt="Ace Aboga — professional side-view portrait" loading="lazy"/><span>ACE ABOGA</span><small>PROJECT & OPERATIONS LEADER</small><div className="contact-divider"/><span className="contact-location">PHILIPPINES · REMOTE</span><div className="contact-socials" aria-label="Social media links"><a href="https://www.facebook.com/abogaace/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={18}/></a><a href="https://www.instagram.com/the12hourshift/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18}/></a><a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18}/></a></div></div><div className="contact-form-panel"><span className="eyebrow">08 / LET'S CONNECT</span><h2>Looking for someone to help your operation <em>run better?</em></h2><p>I'm open to conversations about Senior Project Manager, Operations Manager, Head of Delivery, and related leadership opportunities.</p><form className="contact-form" onSubmit={handleContactSubmit}><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" type="text" placeholder="Your name" autoComplete="name" required/><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required/><label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" rows="5" placeholder="Tell me a little about what you'd like to discuss..." required/><button className="button button-primary" type="submit" disabled={isSubmitting}><Mail size={17}/> {isSubmitting ? 'Sending...' : 'Send message'} <ArrowUpRight size={16}/></button><p className={contactStatus.includes('successfully') ? 'contact-status contact-status-success' : 'contact-status'} role="status" aria-live="polite">{contactStatus}</p></form><a className="contact-linkedin" href={PROFILE.linkedin} target="_blank" rel="noreferrer">Or connect on LinkedIn <ExternalLink size={14}/></a></div></div></section>
       </main>
 
       <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">AA</span><span>ACE ABOGA<span className="brand-sub">PROJECT & OPERATIONS</span></span></a><span>© {new Date().getFullYear()} Ace Aboga. All rights reserved.</span><a href="#home" className="back-top">BACK TO TOP ↑</a></footer>
