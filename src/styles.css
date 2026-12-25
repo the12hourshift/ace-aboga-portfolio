@@ -147,3 +147,93 @@
 /* Keep the experience figures together and give the plus sign breathing room */
 .proof-item strong{white-space:nowrap}
 .proof-item strong span{display:inline-block;margin-left:.12em;letter-spacing:0;white-space:nowrap}
+
+
+/* Alternating editorial compositions: move each headline with its supporting copy and paired content */
+@media (min-width: 681px) {
+  /* 01 — RIGHT: the about headline and stamp sit together on the right; biography moves left. */
+  .about-section {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center;
+  }
+  .about-copy { grid-column:1; grid-row:1; }
+  .about-left { grid-column:2; grid-row:1; }
+  .about-left .section-heading { text-align:right; margin-left:auto; }
+  .about-left .section-heading h2 { text-align:right; }
+  .about-stamp { margin-left:auto; }
+
+  /* 02 — LEFT: experience headline and intro left; timeline moves to the right. */
+  .experience-layout {
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    gap:clamp(48px,8vw,110px);
+    align-items:start;
+  }
+  .experience-heading { grid-column:1; grid-row:1; }
+  .experience-heading .section-heading { margin-bottom:0; }
+  .experience-layout .timeline { grid-column:2; grid-row:1; margin-top:0; }
+
+  /* 04 — RIGHT: leadership headline, explanation and callout move as one group. */
+  .approach-layout { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); }
+  .approach-intro { grid-column:2; grid-row:1; }
+  .approach-intro .section-heading { text-align:right; margin-left:auto; }
+  .approach-intro .section-heading h2 { text-align:right; }
+  .approach-intro .approach-callout {
+    flex-direction:row-reverse;
+    justify-content:flex-start;
+    text-align:right;
+    border-left:0;
+    border-right:2px solid var(--orange);
+    padding:16px 18px 16px 0;
+  }
+  .approach-intro .approach-callout p { margin-left:auto; }
+
+  /* 05 — LEFT: focus headline and supporting sentence stay together on the left. */
+  .focus-section { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+  .focus-head { grid-column:1; grid-row:1; }
+  .focus-tags { grid-column:2; grid-row:1; }
+
+  /* 06 — RIGHT: technology headline and explanation right; tools move left. */
+  .tools-layout { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .tools-intro { grid-column:2; grid-row:1; }
+  .tools-intro .section-heading { text-align:right; margin-left:auto; }
+  .tools-intro .section-heading h2 { text-align:right; }
+  .tool-cloud { grid-column:1; grid-row:1; justify-content:flex-start; }
+}
+
+/* Keep a clean reading order on mobile: headline and its copy before the paired content. */
+@media (max-width:680px) {
+  .about-section { display:grid; grid-template-columns:1fr; }
+  .about-left { grid-column:1; grid-row:1; }
+  .about-left .section-heading,
+  .about-left .section-heading h2 { text-align:left; }
+  .about-stamp { margin-left:0; }
+  .about-copy { grid-column:1; grid-row:2; }
+
+  .experience-layout { display:flex; flex-direction:column; gap:0; }
+  .experience-heading { order:0; }
+  .experience-heading .section-heading { margin-bottom:45px; }
+  .experience-layout .timeline { order:1; }
+
+  .approach-layout { display:flex; flex-direction:column; gap:30px; }
+  .approach-intro { order:0; }
+  .approach-intro .section-heading,
+  .approach-intro .section-heading h2 { text-align:left; }
+  .approach-intro .approach-callout {
+    flex-direction:row;
+    text-align:left;
+    border-left:2px solid var(--orange);
+    border-right:0;
+    padding:16px 0 16px 18px;
+  }
+  .approach-intro .approach-callout p { margin-left:0; }
+
+  .focus-head { grid-column:1; grid-row:1; }
+  .focus-tags { grid-column:1; grid-row:2; }
+
+  .tools-layout { display:flex; flex-direction:column; align-items:stretch; gap:30px; }
+  .tools-intro { order:0; }
+  .tools-intro .section-heading,
+  .tools-intro .section-heading h2 { text-align:left; }
+  .tool-cloud { order:1; }
+}
