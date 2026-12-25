@@ -89,7 +89,11 @@ function App() {
       <header className="topbar">
         <a className="brand" href="#home" aria-label="Ace Aboga home"><span className="brand-mark">AA</span><span>ACE ABOGA<span className="brand-sub">PROJECT & OPERATIONS</span></span></a>
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}>{menuOpen ? <X /> : <Menu />}</button>
-        <nav className={menuOpen ? 'nav nav-open' : 'nav'}>{navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-cta" href="#contact">Let's connect <ArrowUpRight si<section className="hero section-wrap" id="home">
+        <nav className={menuOpen ? 'nav nav-open' : 'nav'}>{navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-cta" href="#contact">Let's connect <ArrowUpRight size={15} /></a></nav>
+      </header>
+
+      <main>
+        <section className="hero section-wrap" id="home">
           <div className="hero-copy">
             <p className="hero-kicker"><span className="hero-kicker-dot" /> PROJECT &amp; OPERATIONS LEADERSHIP</p>
             <h1><span>LET'S BUILD</span><em>Something together.</em></h1>
