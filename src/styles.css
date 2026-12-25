@@ -142,3 +142,8 @@
     transform:none;
   }
 }
+
+
+/* Keep the experience figures together and give the plus sign breathing room */
+.proof-item strong{white-space:nowrap}
+.proof-item strong span{display:inline-block;margin-left:.12em;letter-spacing:0;white-space:nowrap}
