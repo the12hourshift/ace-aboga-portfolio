@@ -108,9 +108,6 @@ function App() {
           <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ChevronDown size={15} /></a>
         </section>
 
-        ><ChevronDown size={15} /></a>
-        </section>
-
         <section className="proof-strip"><div className="proof-inner"><div className="proof-intro">EXPERIENCE<br/><span>AT A GLANCE</span></div><div className="proof-item"><strong>9</strong><span>Project Managers<br/>managed</span></div><div className="proof-item"><strong>100<span>+</span></strong><span>Business clients<br/>supported by the operation</span></div><div className="proof-item"><strong>14<span> yrs</span></strong><span>Combined leadership<br/>and operations experience</span></div><div className="proof-note">Business clients served their own customers — adding another layer of delivery responsibility.</div></div></section>
 
         <section className="section-wrap about-section" id="about">
