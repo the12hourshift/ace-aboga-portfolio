@@ -75,3 +75,8 @@
 .contact-socials a{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);color:#b9bec0;background:rgba(255,255,255,.025);transition:color .2s,border-color .2s,background .2s,transform .2s}
 .contact-socials a:hover,.contact-socials a:focus-visible{color:var(--orange2);border-color:var(--orange);background:rgba(249,115,22,.09);transform:translateY(-2px);outline:none}
 @media(max-width:680px){.contact-inner{grid-template-columns:1fr}}
+
+/* Contact form submission feedback */
+.contact-form button:disabled{opacity:.65;cursor:wait;transform:none}
+.contact-status{min-height:18px;margin:5px 0 0;color:#ffb27e;font-size:11px;line-height:1.6}
+.contact-status-success{color:#9bd6ad}
